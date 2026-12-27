@@ -840,7 +840,6 @@ const PATENTS = [
   {
     type: 'sw', zh: '“索眸智控”索道滑轮智能速度异常检测系统 V1.0', en: 'Suomou Zhikong: Intelligent Ropeway Pulley Speed Anomaly Detection System V1.0',
     id: '2026SR0255882', date: '2026.02.09', labOnly: true,
-    holders: { zh: '肖恩麒、钟庆凯、梁周信、黄舒宇、吴烁宇、郭宇奇、林镇耿', en: 'Enqi Xiao, Qingkai Zhong, Zhouxin Liang, Shuyu Huang, Shuoyu Wu, Yuqi Guo, Zhengeng Lin' },
   },
 ];
 
