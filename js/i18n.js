@@ -969,8 +969,12 @@
           '<span class="news-tag tag-' + n.tag.en.toLowerCase().replace(/\s+/g, '-') + '">' + esc(n.tag[lang]) + '</span></div>' +
           '<h3 class="tl-title">' + (placeholder ? ph(n.title[lang]) : esc(n.title[lang])) + '</h3>' +
           '<p class="tl-summary">' + esc(n.summary[lang]) + '</p>' +
-          '<p class="tl-detail">' + esc(n.detail[lang]) +
+          '<div class="tl-detail"><p>' + esc(n.detail[lang]) +
           (n.source ? ' <a class="link-more" href="' + esc(n.source) + '" target="_blank" rel="noopener noreferrer">' + esc(t.source) + ' ↗</a>' : '') + '</p>' +
+          (n.photos && n.photos.length ? '<div class="tl-gallery">' + n.photos.map(function (photo) {
+            var caption = esc(text(photo.caption));
+            return '<figure><img src="' + resource(photo.img) + '" alt="' + caption + '" loading="lazy"><figcaption>' + caption + '</figcaption></figure>';
+          }).join('') + '</div>' : '') + '</div>' +
           '<button class="tl-toggle" aria-expanded="false" type="button" data-i="' + i + '"><span class="tt-open">' + esc(t.expand) + ' ▾</span><span class="tt-close">' + esc(t.collapse) + ' ▴</span></button>' +
         '</div>' +
       '</div>';

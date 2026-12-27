@@ -726,7 +726,14 @@ const TEAM = {
 const NEWS = [
   {
     date: '2026-12-09',
-    img: 'images/photo-slot.svg',
+    img: 'images/news/asim-2026-group.png',
+    photos: [
+      { img: 'images/news/asim-2026-group.png', caption: { zh: '参会师生合影', en: 'Group photo of participating faculty and students' } },
+      { img: 'images/news/asim-2026-certificate.png', caption: { zh: '分论坛现场证书合影', en: 'Certificate photo at the symposium' } },
+      { img: 'images/news/asim-2026-ropeway.png', caption: { zh: '索道缆绳视觉测量研究报告', en: 'Research presentation on visual measurement of ropeway cables' } },
+      { img: 'images/news/asim-2026-poultry.png', caption: { zh: '活鸡跖骨长度视觉测量研究报告', en: 'Research presentation on visual measurement of chicken shank length' } },
+      { img: 'images/news/asim-2026-lychee.png', caption: { zh: '荔枝果串多视角点云数据集研究报告', en: 'Research presentation on a multiview point-cloud dataset for lychee clusters' } },
+    ],
     tag: { zh: '学术交流', en: 'Academic Event' },
     title: {
       zh: '郑海坤主持 ASIM 2026 国际会议分论坛，团队学生作学术报告',
