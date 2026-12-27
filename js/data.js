@@ -496,6 +496,11 @@ const TEAM = {
   ],
   members: [
     {
+      id: 'lin-peiyi', group: 'faculty', name: { zh: '林佩怡', en: 'Peiyi Lin' },
+      title: { zh: '广东海洋大学机械与能源工程学院 · 指导教师', en: 'Faculty Member · College of Mechanical and Energy Engineering, Guangdong Ocean University' },
+      email: 'linpeiyi@gdou.edu.cn',
+    },
+    {
       id: 'ma-chuang', group: 'phd', name: { zh: '马闯', en: 'Chuang Ma' },
       photo: 'images/ma-chuang.jpg', // 来自下方本人 Google Scholar 档案
       // 研究方向标签同样取自该档案本人填写的领域
