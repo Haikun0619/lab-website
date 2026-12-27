@@ -668,6 +668,7 @@ const TEAM = {
     },
     {
       id: 'guo-yuqi', group: 'ugrad', name: { zh: '郭宇奇', en: 'Yuqi Guo' },
+      photo: 'images/members/guo-yuqi.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
