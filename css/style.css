@@ -814,22 +814,13 @@ html:not(.js) :is(.news-dots, .news-toggle) { display: none; }
   padding: 0 8px;
 }
 /* ============ 成员名册 ============
-   每位成员的卡片与上方负责人卡片是同一个模板（.pi-card），由 .member-slot 承接网格位置。
-   整行一张时与负责人卡片同尺寸；一行两张时卡片变窄，用容器查询收紧照片栏。 */
-.member-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 18px; }
-.member-slot { min-width: 0; container-type: inline-size; }
+   每位成员使用与负责人相同的整行简介卡。 */
+.member-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.member-slot { min-width: 0; }
 .member-grid .pi-card { height: 100%; margin-bottom: 0; scroll-margin-top: 84px; }
 /* 名册之后指向团队风采页的一行链接 */
 .team-more { margin: 32px 0 0; }
 .pi-card.no-photo { grid-template-columns: 1fr; }
-@media screen and (min-width: 901px) {
-  @container (max-width: 40rem) {
-    /* 没有照片的卡片不留空的照片栏（:not(.no-photo) 的优先级高于 .pi-card.no-photo） */
-    .member-grid .pi-card:not(.no-photo) { grid-template-columns: minmax(120px, 150px) minmax(0, 1fr); }
-    .member-grid .pi-card { gap: 22px; padding: 28px; align-items: start; }
-    .member-grid .pi-info h3 { font-size: 24px; }
-  }
-}
 /* 手机上简介卡里的按钮（个人主页、学术主页、邮箱）：点击区域高度不小于 44px */
 @media screen and (max-width: 900px) {
   .pi-links .btn-mini { min-height: 44px; }
