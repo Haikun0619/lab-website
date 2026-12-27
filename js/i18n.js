@@ -313,7 +313,7 @@
   function patentRows(type) {
     var bad = PATENTS.filter(function (p) { return ['inv', 'util', 'app', 'sw'].indexOf(p.type) < 0; });
     if (bad.length) throw new Error('PATENTS 第 ' + (PATENTS.indexOf(bad[0]) + 1) + ' 条的 type 只能是 inv、util、app 或 sw：' + bad[0].type);
-    return PATENTS.filter(function (p) { return p.type === type; }).map(function (p) {
+    return PATENTS.filter(function (p) { return p.type === type && (page !== 'pi' || !p.labOnly); }).map(function (p) {
       var where = 'PATENTS 第 ' + (PATENTS.indexOf(p) + 1) + ' 条';
       if (!p.zh || !p.en) throw new Error(where + '要同时写出 zh 和 en 名称');
       if (type === 'sw') {
@@ -339,8 +339,9 @@
       '<table class="patent-table"><colgroup><col><col class="pt-id"><col class="pt-date"></colgroup><tbody>' +
       rows.map(function (p) {
         var name = lang === 'zh' ? p.zh : p.en + ' (' + p.zh + ')';
-        var date = type === 'sw' ? '' : esc(t.filedOn) + ': ' + esc(p.date);
-        return '<tr><td>' + esc(name) + '</td><td class="pid">' + esc(idLabel) + ': ' + esc(p.id) + '</td><td class="pdate">' + date + '</td></tr>';
+        var date = p.date ? esc(type === 'sw' ? t.registeredOn : t.filedOn) + ': ' + esc(p.date) : '';
+        var holders = p.holders ? '<div class="copyright-holders">' + esc(t.copyrightHolders) + '：' + esc(text(p.holders)) + '</div>' : '';
+        return '<tr><td>' + esc(name) + holders + '</td><td class="pid">' + esc(idLabel) + ': ' + esc(p.id) + '</td><td class="pdate">' + date + '</td></tr>';
       }).join('') +
       '</tbody></table></div>';
   }

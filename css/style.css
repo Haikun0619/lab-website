@@ -986,6 +986,7 @@ html:not(.js) :is(.news-dots, .news-toggle) { display: none; }
 }
 .patent-table td { padding: 9px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
 .patent-table tr:last-child td { border-bottom: none; }
+.copyright-holders { margin-top: 4px; color: var(--mut); font-size: 13px; }
 .patent-table tr:hover td { background: var(--paper); }
 /* 各张表同一组列宽（em 按表格字号 14px 计）：名称列自适应，编号列 15em、日期列 10.5em（放得下「申请日: 2021.01.25」） */
 .patent-table .pt-id { width: 15em; }

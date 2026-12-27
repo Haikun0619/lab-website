@@ -204,7 +204,7 @@ const SITE = {
       projectsTitle: '科研项目',
       // {n} 是该项的数量，构建时按 PATENTS 自动计数后填入；没有记录的类型（如 util）不显示
       inv: '授权国家发明专利（{n} 项）', util: '授权实用新型专利（{n} 项）', app: '已公开发明专利申请（{n} 项）', sw: '软件著作权（{n} 项）',
-      patentNo: '专利号', appNo: '申请号', regNo: '登记号', filedOn: '申请日',
+      patentNo: '专利号', appNo: '申请号', regNo: '登记号', filedOn: '申请日', registeredOn: '登记日', copyrightHolders: '著作权人',
       filterAll: '全部', yearLabel: '年份', dirLabel: '方向', dirOther: '其他',
       copyBib: 'BibTeX', copied: '已复制 ✓',
     },
@@ -366,7 +366,7 @@ const SITE = {
       projectsTitle: 'Research Projects',
       // {n} is the count, filled in at build time from PATENTS; a type with no records (e.g. util) is not shown
       inv: 'Granted National Invention Patents ({n})', util: 'Granted Utility Model Patents ({n})', app: 'Published Invention Patent Applications ({n})', sw: 'Software Copyrights ({n})',
-      patentNo: 'Patent No.', appNo: 'Appl. No.', regNo: 'Reg. No.', filedOn: 'Filed',
+      patentNo: 'Patent No.', appNo: 'Appl. No.', regNo: 'Reg. No.', filedOn: 'Filed', registeredOn: 'Registered', copyrightHolders: 'Copyright holders',
       filterAll: 'All', yearLabel: 'Year', dirLabel: 'Topic', dirOther: 'Other',
       copyBib: 'BibTeX', copied: 'Copied ✓',
     },
@@ -814,7 +814,7 @@ const PUBLICATIONS = [
 // （广东海洋大学机械与能源工程学院官网 https://www.gdou.edu.cn/jnxy/info/1054/2376.htm ，2024-09-02 发布），
 // 并与专利著录数据逐条对照过；专利号写入时会校验申请号的校验位，写错构建会报错。
 // date 是申请日；专利按申请日由新到旧排列，软著按登记号先后排列。
-// 软著的登记日期没有查到，所以不写 date，页面上那一格留空。
+// 软著的登记日期以证书为准，未查到时不写 date。
 // 师资页注明这是「部分专利及软件著作权」。补充时以证书或登记信息为准，不要凭印象填写。
 // type：inv 授权发明专利（ZL 开头的专利号）、util 授权实用新型（暂无记录）、
 //       app 已公开的发明专利申请（CN 开头的申请号）、sw 软件著作权（登记号）。
@@ -837,6 +837,11 @@ const PATENTS = [
   { type: 'sw', zh: '畜禽个体精准管理系统V1.0', en: 'Precision management system for individual livestock and poultry V1.0', id: '2020SR0578218' },
   { type: 'sw', zh: '华农大种鸡性能检测软件', en: 'South China Agricultural University breeder chicken performance detection software', id: '2021SR0291730' },
   { type: 'sw', zh: '家禽三维体尺数据采集与算法调试系统V1.0', en: 'Poultry 3D body measurement data acquisition and algorithm debugging system V1.0', id: '2023SR0346735' },
+  {
+    type: 'sw', zh: '“索眸智控”索道滑轮智能速度异常检测系统 V1.0', en: 'Suomou Zhikong: Intelligent Ropeway Pulley Speed Anomaly Detection System V1.0',
+    id: '2026SR0255882', date: '2026.02.09', labOnly: true,
+    holders: { zh: '肖恩麒、钟庆凯、梁周信、黄舒宇、吴烁宇、郭宇奇、林镇耿', en: 'Enqi Xiao, Qingkai Zhong, Zhouxin Liang, Shuyu Huang, Shuoyu Wu, Yuqi Guo, Zhengeng Lin' },
+  },
 ];
 
 // 首页代表性成果：按展示顺序列 DOI，不依赖论文在名册中的下标。
