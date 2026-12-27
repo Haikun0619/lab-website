@@ -498,7 +498,6 @@ const TEAM = {
   members: [
     {
       id: 'lin-peiyi', group: 'co-pi', name: { zh: '林佩怡', en: 'Peiyi Lin' },
-      title: { zh: '广东海洋大学机械与能源工程学院 · 联合负责人（Co-PI）', en: 'Co-Principal Investigator (Co-PI) · College of Mechanical and Energy Engineering, Guangdong Ocean University' },
       email: 'linpeiyi@gdou.edu.cn',
     },
     {
