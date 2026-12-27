@@ -710,6 +710,7 @@ const TEAM = {
     },
     {
       id: 'ke-baihui', group: 'ugrad', name: { zh: '柯柏惠', en: 'Baihui Ke' },
+      photo: 'images/members/ke-baihui.jpg',
       title: { zh: '2026 级 · 机器人工程', en: '2026 Cohort · Robotics Engineering' },
     },
     {
@@ -719,6 +720,7 @@ const TEAM = {
     },
     {
       id: 'liu-xinnian', group: 'ugrad', name: { zh: '刘心念', en: 'Xinnian Liu' },
+      photo: 'images/members/liu-xinnian.jpg',
       title: { zh: '2026 级 · 机器人工程', en: '2026 Cohort · Robotics Engineering' },
     },
     {
