@@ -488,7 +488,7 @@ const MA_SHANK_2024 = {
 // ---- 团队名册（负责人单列；空分组和没有记录的成果栏目不展示） ----
 const TEAM = {
   groups: [
-    { key: 'co-pi', zh: '实验室负责人（Co-PI）', en: 'Lab Head (Co-PI)', roleEn: 'Lab Head (Co-PI)' },
+    { key: 'co-pi', zh: '实验室负责人 · Co-PI', en: 'Lab Head · Co-PI', roleEn: 'Lab Head · Co-PI' },
     { key: 'faculty', zh: '指导教师', en: 'Faculty', roleEn: 'Faculty Member' },
     { key: 'phd', zh: '博士研究生', en: 'Ph.D. Students', roleEn: 'Ph.D. Student' },
     { key: 'master', zh: '硕士研究生', en: 'Master’s Students', roleEn: 'Master’s Student' },
