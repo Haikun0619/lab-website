@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
-  <rect width="600" height="450" fill="#f2efe7"/>
+  <rect width="600" height="450" fill="#F3F0EA"/>
   <g stroke="rgba(20,69,58,.08)"><path d="M0 150h600M0 300h600M200 0v450M400 0v450"/></g>
-  <g transform="translate(300,180)" stroke="#14453a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(300,180)" stroke="#436F9E" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <rect x="-95" y="-60" width="190" height="130" rx="14"/>
     <circle cx="0" cy="5" r="34"/>
     <path d="M-40-60l14-22h52l14 22"/>
     <circle cx="62" cy="-32" r="7"/>
   </g>
-  <path d="M-16 5l10 18 22-34" transform="translate(300,180)" stroke="#c7522b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="300" y="342" font-family="Calibri,Carlito,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="42" fill="#505e57" text-anchor="middle">照片占位 · Photo placeholder</text>
+  <path d="M-16 5l10 18 22-34" transform="translate(300,180)" stroke="#E5C878" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="342" font-family="Calibri,Carlito,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="42" fill="#6B7075" text-anchor="middle">照片占位 · Photo placeholder</text>
 </svg>
