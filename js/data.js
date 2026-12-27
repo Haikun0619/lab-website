@@ -498,6 +498,7 @@ const TEAM = {
   members: [
     {
       id: 'lin-peiyi', group: 'co-pi', name: { zh: '林佩怡', en: 'Peiyi Lin' },
+      photo: 'images/members/lin-peiyi.jpg',
       email: 'linpeiyi@gdou.edu.cn',
     },
     {
