@@ -658,6 +658,7 @@ const TEAM = {
     },
     {
       id: 'xiao-enqi', group: 'ugrad', name: { zh: '肖恩麒', en: 'Enqi Xiao' },
+      photo: 'images/members/xiao-enqi.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
@@ -670,6 +671,7 @@ const TEAM = {
     },
     {
       id: 'zhong-qingkai', group: 'ugrad', name: { zh: '钟庆凯', en: 'Qingkai Zhong' },
+      photo: 'images/members/zhong-qingkai.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
@@ -678,14 +680,17 @@ const TEAM = {
     },
     {
       id: 'bi-wentao', group: 'ugrad', name: { zh: '毕文滔', en: 'Wentao Bi' },
+      photo: 'images/members/bi-wentao.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
       id: 'liang-zhouxin', group: 'ugrad', name: { zh: '梁周信', en: 'Zhouxin Liang' },
+      photo: 'images/members/liang-zhouxin.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
       id: 'hong-duoxun', group: 'ugrad', name: { zh: '洪铎洵', en: 'Duoxun Hong' },
+      photo: 'images/members/hong-duoxun.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
@@ -694,10 +699,12 @@ const TEAM = {
     },
     {
       id: 'ye-qinjian', group: 'ugrad', name: { zh: '叶亲健', en: 'Qinjian Ye' },
+      photo: 'images/members/ye-qinjian.jpg',
       title: { zh: '2025 级 · 机械设计制造及其自动化', en: '2025 Cohort · Mechanical Design, Manufacturing and Automation' },
     },
     {
       id: 'weng-youming', group: 'ugrad', name: { zh: '翁友铭', en: 'Youming Weng' },
+      photo: 'images/members/weng-youming.jpg',
       title: { zh: '2025 级 · 机械设计制造及其自动化', en: '2025 Cohort · Mechanical Design, Manufacturing and Automation' },
     },
     {
@@ -706,6 +713,7 @@ const TEAM = {
     },
     {
       id: 'li-siyang', group: 'ugrad', name: { zh: '李偲杨', en: 'Siyang Li' },
+      photo: 'images/members/li-siyang.jpg',
       title: { zh: '2026 级 · 机械设计制造及其自动化', en: '2026 Cohort · Mechanical Design, Manufacturing and Automation' },
     },
     {
@@ -714,6 +722,7 @@ const TEAM = {
     },
     {
       id: 'li-yijing', group: 'ugrad', name: { zh: '李依静', en: 'Yijing Li' },
+      photo: 'images/members/li-yijing.jpg',
       title: { zh: '2026 级 · 电气工程及其自动化', en: '2026 Cohort · Electrical Engineering and Automation' },
     },
   ],
