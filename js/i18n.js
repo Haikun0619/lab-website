@@ -376,7 +376,7 @@
     if (!isSiteImage(raw.img)) throw new Error(where + ' 的 img 请写成以 images/ 开头的站内相对路径：' + raw.img);
     if (!raw.title || !raw.title.zh || !raw.title.en) throw new Error(where + ' 的 title 要同时给出 zh 和 en');
     newsDateParts(raw.date);
-    return { type: type, label: label, date: raw.date, img: raw.img, title: raw.title, href: raw.href };
+    return { type: type, label: label, date: raw.date, img: raw.img, title: raw.title, href: raw.href, viewId: raw.viewId };
   }
   // 汇总所有来源和手动条目：按日期倒序（日期相同的保持注册表顺序），最多 6 条
   function feedItems() {
@@ -424,7 +424,7 @@
               '<span class="news-day"><span class="news-day-num">' + shown(p.d) + '</span><span class="news-day-ym">' + p.y + '.' + shown(p.m) + '</span></span>' +
               '<span class="news-type">' + type + '</span>' +
             '</span>' +
-            '<span class="news-caption" aria-hidden="true"><span class="news-slide-title">' + title + '</span></span>' +
+            '<span class="news-caption" aria-hidden="true"><span class="news-slide-title">' + title + '</span>' + newsViewHtml(s.viewId) + '</span>' +
           '</a>' +
           // 只在打印时出现：第一张配大图，其余只留「日期 · 类型 · 标题」
           '<p class="news-print-line"><span class="np-date">' + p.y + '.' + shown(p.m) + '.' + shown(p.d) + '</span><span class="np-type">' + type + ' · </span>' + title + '</p>' +
@@ -957,6 +957,10 @@
       papersSection() + patentsSection() + projectsSection();
   }
 
+  function newsViewHtml(id) {
+    return id ? '<span class="news-views" data-news-views="' + esc(id) + '" hidden></span>' : '';
+  }
+
   function renderNews() {
     var t = T().news;
     function isPlaceholder(n) { return n.title.zh.startsWith('（占位）'); }
@@ -966,7 +970,7 @@
         '<span class="tl-dot"></span>' +
         '<div class="tl-card' + (placeholder ? ' ph-card' : '') + '">' +
           '<div class="tl-meta"><span class="news-date">' + esc(n.date) + '</span>' +
-          '<span class="news-tag tag-' + n.tag.en.toLowerCase().replace(/\s+/g, '-') + '">' + esc(n.tag[lang]) + '</span></div>' +
+          '<span class="news-tag tag-' + n.tag.en.toLowerCase().replace(/\s+/g, '-') + '">' + esc(n.tag[lang]) + '</span>' + newsViewHtml(n.id) + '</div>' +
           '<h3 class="tl-title">' + (placeholder ? ph(n.title[lang]) : esc(n.title[lang])) + '</h3>' +
           '<p class="tl-summary">' + esc(n.summary[lang]) + '</p>' +
           '<div class="tl-detail"><p>' + esc(n.detail[lang]) +
@@ -1174,6 +1178,33 @@
   }
 
   // 从首页轮播点进来（news.html#news-<序号>）：展开对应条目并滚动过去
+  var recordedViews = new Set();
+  function requestNewsViews(el, record) {
+    if (!el || window.location.protocol !== 'https:') return;
+    var id = el.dataset.newsViews;
+    var storageKey = 'lab-news-views:' + id;
+    var seen = recordedViews.has(id);
+    try { seen = seen || sessionStorage.getItem(storageKey) === '1'; } catch (_) {}
+    if (record && seen) return;
+    if (record) recordedViews.add(id);
+    var url = 'https://lab-news-counter.1557243909.workers.dev/views?id=' + encodeURIComponent(id);
+    fetch(url, { method: record ? 'POST' : 'GET' }).then(function (response) {
+      if (!response.ok) throw new Error('News counter unavailable');
+      return response.json();
+    }).then(function (data) {
+      if (!Number.isSafeInteger(data.count) || data.count < 0) throw new Error('Invalid count');
+      var count = Math.max(data.count, Number(el.dataset.count) || 0);
+      el.dataset.count = String(count);
+      el.textContent = lang === 'zh' ? '浏览次数：' + count : count + (count === 1 ? ' view' : ' views');
+      el.hidden = false;
+      if (record) {
+        try { sessionStorage.setItem(storageKey, '1'); } catch (_) {}
+      }
+    }).catch(function () {
+      if (record) recordedViews.delete(id);
+    });
+  }
+
   function openNewsFromHash() {
     var m = /^#news-(\d+)$/.exec(window.location.hash);
     var item = m && document.getElementById('news-' + m[1]);
@@ -1181,6 +1212,7 @@
     if (!btn) return;
     item.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
+    requestNewsViews(item.querySelector('[data-news-views]'), true);
     revealTarget(item);
   }
 
@@ -1261,12 +1293,14 @@
       loadOnDesktop();
     });
 
+    document.querySelectorAll('[data-news-views]').forEach(function (el) { requestNewsViews(el, false); });
     // 新闻展开/收起
     document.querySelectorAll('.tl-toggle').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var item = document.getElementById('news-' + btn.dataset.i);
         var open = item.classList.toggle('open');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) requestNewsViews(item.querySelector('[data-news-views]'), true);
       });
     });
     // 从首页轮播带着锚点进来：展开对应条目并滚动过去

@@ -735,6 +735,7 @@ const TEAM = {
 // 各来源合计最多 6 条进入首页轮播；未配图的条目只留在新闻页。
 const NEWS = [
   {
+    id: 'asim-2026',
     date: '2026-12-09',
     img: 'images/news/asim-2026-group.png',
     photos: [
@@ -929,7 +930,7 @@ const FEED_SOURCES = [
     type: 'news', label: { zh: '新闻', en: 'News' },
     collect: function () {
       return NEWS.map(function (n, i) {
-        return n.img ? { date: n.date, img: n.img, title: n.title, href: 'news.html#news-' + i } : null;
+        return n.img ? { date: n.date, img: n.img, title: n.title, href: 'news.html#news-' + i, viewId: n.id } : null;
       });
     },
   },

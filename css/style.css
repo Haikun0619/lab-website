@@ -1021,6 +1021,9 @@ html:not(.js) :is(.news-dots, .news-toggle) { display: none; }
 }
 .tl-card { background: var(--card); border-radius: 10px; padding: 20px 26px; }
 .tl-meta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.news-views { font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.news-caption .news-views { color: #DCE6F2; display: block; margin-top: 4px; }
+.news-views[hidden] { display: none; }
 .tl-title { margin: 0 0 8px; font-size: 18px; color: var(--ink); letter-spacing: 0.3px; line-height: 1.5; }
 .tl-summary { margin: 0; color: var(--mut); font-size: 15px; }
 
