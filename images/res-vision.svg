@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#f2efe7"/>
+  <g stroke="rgba(20,69,58,.10)" stroke-width="1"><path d="M0 100h640M0 200h640M0 300h640M160 0v400M320 0v400M480 0v400"/></g>
+  <g transform="translate(320,180)">
+    <ellipse rx="150" ry="85" fill="none" stroke="#14453a" stroke-width="5" opacity=".85"/>
+    <circle r="46" fill="none" stroke="#c7522b" stroke-width="5"/>
+    <circle r="16" fill="#c7522b"/>
+    <path d="M-150-85 150 85M150-85-150 85" stroke="#14453a" stroke-width="1.2" opacity=".4"/>
+  </g>
+  <text x="320" y="350" font-family="Calibri,Carlito,'Songti SC',STSong,SimSun,serif" font-size="32" fill="#1d2a26" text-anchor="middle">Computer Vision · 计算机视觉检测</text>
+  <text x="320" y="385" font-family="Calibri,Carlito,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="32" fill="#505e57" text-anchor="middle">Image placeholder · 研究配图占位</text>
+</svg>
