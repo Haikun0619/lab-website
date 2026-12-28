@@ -679,7 +679,7 @@ const TEAM = {
       conferencePapers: [{
         title: 'Drone-Based Visual Anomaly Detection and Compensation Technology for Cable Deviation in Ropeway Systems',
         detail: 'Peiyi Lin, Yuqi Guo, Shuoyu Wu, Shinan Zhang, Xuyang Li, Haikun Zheng. 2025 International Conference on Intelligent Manufacturing, Robotics and Automation (IMRA).',
-        sources: [{ label: 'DOI: 10.1109/IMRA67474.2025.11512401', url: 'https://doi.org/10.1109/IMRA67474.2025.11512401' }],
+        sources: [{ label: 'DOI: 10.1109/IMRA67474.2025.11512401', url: 'https://doi.org/10.1109/IMRA67474.2025.11512401' }, { label: { zh: '查看 PDF', en: 'View PDF' }, url: 'files/papers/ropeway-cable-deviation-2025.pdf' }],
       }],
     },
     {
@@ -807,7 +807,7 @@ const PUBLICATIONS = [
   { year: 2026, authors: ['Yang Jikang', 'Ma Chuang', 'Zheng Haikun', 'Wu Zhenlong', 'Chao Xiaohuan', 'Fang Cheng', 'Xiao Boyi'], title: 'Dead Chicken Identification Method Based on a Spatial-Temporal Graph Convolution Network', venue: 'Animals', detail: '16(3): 368', doi: '10.3390/ani16030368' },
   { year: 2026, authors: ['Yang Jikang', 'Ma Chuang', 'Zheng Haikun', 'Wu Zhenlong', 'Zhang Tiemin', 'Fang Cheng'], title: 'Multimodal abnormal and dead laying hen detection using transformer-based model', venue: 'Information Processing in Agriculture', detail: '', doi: '10.1016/j.inpa.2026.01.006' },
   { year: 2025, authors: ['Zheng Haikun', 'Ma Chuang', 'Liu Dong', 'Huang Junduan', 'Chen Ruitian', 'Fang Cheng', 'Yang Jikang', 'Berckmans Daniel', 'Norton Tomas', 'Zhang Tiemin'], title: 'Weight prediction method for individual live chickens based on single-view point cloud information', venue: 'Computers and Electronics in Agriculture', detail: '234: 110232', doi: '10.1016/j.compag.2025.110232', highlight: { img: 'images/photo-slot.svg', date: '2025-07-XX' } },
-  { year: 2025, conf: true, authors: ['Lin Peiyi', 'Guo Yuqi', 'Wu Shuoyu', 'Zhang Shinan', 'Li Xuyang', 'Zheng Haikun'], title: 'Drone-Based Visual Anomaly Detection and Compensation Technology for Cable Deviation in Ropeway Systems', venue: '2025 International Conference on Intelligent Manufacturing, Robotics and Automation (IMRA)', detail: '', doi: '10.1109/IMRA67474.2025.11512401' },
+  { year: 2025, conf: true, authors: ['Lin Peiyi', 'Guo Yuqi', 'Wu Shuoyu', 'Zhang Shinan', 'Li Xuyang', 'Zheng Haikun'], title: 'Drone-Based Visual Anomaly Detection and Compensation Technology for Cable Deviation in Ropeway Systems', venue: '2025 International Conference on Intelligent Manufacturing, Robotics and Automation (IMRA)', detail: '', doi: '10.1109/IMRA67474.2025.11512401', pdf: 'files/papers/ropeway-cable-deviation-2025.pdf' },
   { year: 2024, corr: true, authors: ['Yang Jikang', 'Zhang Tiemin', 'Fang Cheng', 'Zheng Haikun', 'Ma Chuang', 'Wu Zhenlong'], title: 'A detection method for dead caged hens based on improved YOLOv7', venue: 'Computers and Electronics in Agriculture', detail: '226: 109388', doi: '10.1016/j.compag.2024.109388' },
   { year: 2024, authors: ['Zheng Haikun', 'Fang Cheng', 'Zhang Tiemin', 'Huang Junduan'], title: 'MCP: Multi-Chicken Pose Estimation Based on Transfer Learning', venue: 'Animals', detail: '14(12): 1774', doi: '10.3390/ani14121774' },
   { year: 2024, authors: ['Fang Cheng', 'Zhuang Xiaolin', 'Zheng Haikun', 'Yang Jikang', 'Zhang Tiemin'], title: 'The Posture Detection Method of Caged Chickens Based on Computer Vision', venue: 'Animals', detail: '14(21): 3059', doi: '10.3390/ani14213059' },
