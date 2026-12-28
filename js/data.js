@@ -485,6 +485,11 @@ const MA_SHANK_2024 = {
   authors: ['Ma Chuang', 'Zhang Tiemin', 'Zheng Haikun', 'Yang Jikang', 'Chen Ruitian', 'Fang Cheng'],
 };
 
+const ROPEWAY_SOFTWARE = {
+  title: { zh: '“索眸智控”索道滑轮智能速度异常检测系统 V1.0', en: 'Suomou Zhikong: Intelligent Ropeway Pulley Speed Anomaly Detection System V1.0' },
+  detail: { zh: '登记号：2026SR0255882 · 登记日：2026.02.09', en: 'Registration No. 2026SR0255882 · Registered 2026.02.09' },
+};
+
 // ---- 团队名册（负责人单列；空分组和没有记录的成果栏目不展示） ----
 const TEAM = {
   groups: [
@@ -659,15 +664,18 @@ const TEAM = {
     },
     {
       id: 'xiao-enqi', group: 'ugrad', name: { zh: '肖恩麒', en: 'Enqi Xiao' },
+      softwareCopyrights: [ROPEWAY_SOFTWARE],
       photo: 'images/members/xiao-enqi.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
       id: 'wu-shuoyu', group: 'ugrad', name: { zh: '吴烁宇', en: 'Shuoyu Wu' },
+      softwareCopyrights: [ROPEWAY_SOFTWARE],
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
       id: 'guo-yuqi', group: 'ugrad', name: { zh: '郭宇奇', en: 'Yuqi Guo' },
+      softwareCopyrights: [ROPEWAY_SOFTWARE],
       photo: 'images/members/guo-yuqi.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
       journalArticles: [{
@@ -684,11 +692,13 @@ const TEAM = {
     },
     {
       id: 'zhong-qingkai', group: 'ugrad', name: { zh: '钟庆凯', en: 'Qingkai Zhong' },
+      softwareCopyrights: [ROPEWAY_SOFTWARE],
       photo: 'images/members/zhong-qingkai.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
       id: 'lin-zhengeng', group: 'ugrad', name: { zh: '林镇耿', en: 'Zhengeng Lin' },
+      softwareCopyrights: [ROPEWAY_SOFTWARE],
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
     {
@@ -698,6 +708,7 @@ const TEAM = {
     },
     {
       id: 'liang-zhouxin', group: 'ugrad', name: { zh: '梁周信', en: 'Zhouxin Liang' },
+      softwareCopyrights: [ROPEWAY_SOFTWARE],
       photo: 'images/members/liang-zhouxin.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
@@ -849,7 +860,7 @@ const PATENTS = [
   { type: 'sw', zh: '华农大种鸡性能检测软件', en: 'South China Agricultural University breeder chicken performance detection software', id: '2021SR0291730' },
   { type: 'sw', zh: '家禽三维体尺数据采集与算法调试系统V1.0', en: 'Poultry 3D body measurement data acquisition and algorithm debugging system V1.0', id: '2023SR0346735' },
   {
-    type: 'sw', zh: '“索眸智控”索道滑轮智能速度异常检测系统 V1.0', en: 'Suomou Zhikong: Intelligent Ropeway Pulley Speed Anomaly Detection System V1.0',
+    type: 'sw', zh: ROPEWAY_SOFTWARE.title.zh, en: ROPEWAY_SOFTWARE.title.en,
     id: '2026SR0255882', date: '2026.02.09', labOnly: true,
   },
 ];
