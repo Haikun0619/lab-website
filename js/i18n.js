@@ -276,7 +276,8 @@
       : '<span class="pub-title">' + esc(p.title) + '</span>';
     var meta = '<span class="venue-badge">' + esc(p.venue) + '</span>' +
       (p.detail ? '<span class="pub-detail">' + esc(p.detail) + '</span>' : '') +
-      (p.conf ? '<span class="conf-badge">Conf</span>' : '');
+      (p.conf ? '<span class="conf-badge">Conf</span>' : '') +
+      (p.pdf ? '<a class="btn btn-mini" href="' + resource(p.pdf) + '" target="_blank" rel="noopener">' + (lang === 'zh' ? '查看 PDF' : 'View PDF') + '</a>' : '');
     return '<div class="pub reveal" id="' + publicationId(p, sourceIndex) + '"><span class="pub-idx">[' + idx + ']</span><div class="pub-body">' +
       (authors ? '<p class="pub-authors">' + authors + '</p>' : '') +
       '<p class="pub-main">' + title + '</p>' +
@@ -749,7 +750,7 @@
 
   function profileLinks(items, buttons) {
     return (items || []).map(function (link) {
-      return '<a' + (buttons ? ' class="btn btn-mini"' : '') + ' href="' + esc(link.url) + '" target="_blank" rel="noopener noreferrer">' + esc(text(link.label)) + '</a>';
+      return '<a' + (buttons ? ' class="btn btn-mini"' : '') + ' href="' + resource(link.url) + '" target="_blank" rel="noopener noreferrer">' + esc(text(link.label)) + '</a>';
     }).join('');
   }
 
@@ -804,7 +805,7 @@
   // 论文和专利只强调本人的完整署名；中英文页面都可能引用英文作者表。
   function memberDetailHtml(detail, key, name) {
     var value = text(detail);
-    if (key !== 'journalArticles' && key !== 'mastersThesis' && key !== 'patents') return esc(value);
+    if (key !== 'journalArticles' && key !== 'conferencePapers' && key !== 'mastersThesis' && key !== 'patents') return esc(value);
     var names = [name.zh, name.en].filter(Boolean).map(function (n) {
       var literal = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return (/^\w/.test(n) ? '\\b' : '') + literal + (/\w$/.test(n) ? '\\b' : '');

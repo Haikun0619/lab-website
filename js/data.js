@@ -82,7 +82,7 @@ const SITE = {
       publications: 'Publications', patents: 'Patents', projects: 'Projects',
       metrics: 'Metrics', cv: 'Curriculum Vitae', teaching: 'Teaching', awards: 'Awards', service: 'Service', review: 'Peer Review',
       contact: 'Contact', visit: 'Visit', explore: 'Explore',
-      journalArticles: 'Publications', ledProjects: 'Projects Led', joinedProjects: 'Projects', mastersThesis: 'Thesis', softwareCopyrights: 'Software Copyrights',
+      journalArticles: 'Publications', conferencePapers: 'Conferences', ledProjects: 'Projects Led', joinedProjects: 'Projects', mastersThesis: 'Thesis', softwareCopyrights: 'Software Copyrights',
       teamLife: 'Team life', datasets: 'Datasets', code: 'Code & Models', tools: 'Tools', usage: 'Guidelines',
     },
     // 「关于我们」页（about.html）：简介两段 + 概况卡片，下方数据条，页面底部一行入口卡片
@@ -180,7 +180,7 @@ const SITE = {
         journalArticles: '第一作者在前。署名位次相同时，依次按 2025 年中科院大类分区（1 区优先）、2025 年期刊影响因子（高者优先）、发表日期（新者优先）排列。',
         patents: '按本人发明人位次排列；位次相同时，按中国专利公报日期由新到旧排列。',
       },
-      memberSections: { journalArticles: '期刊论文', ledProjects: '主持项目', joinedProjects: '参与项目', mastersThesis: '硕士学位论文', patents: '专利', softwareCopyrights: '软件著作权' },
+      memberSections: { journalArticles: '期刊论文', conferencePapers: '会议论文', ledProjects: '主持项目', joinedProjects: '参与项目', mastersThesis: '硕士学位论文', patents: '专利', softwareCopyrights: '软件著作权' },
     },
     pi: {
       name: '郑海坤',
@@ -247,7 +247,7 @@ const SITE = {
       publications: 'Publications', patents: 'Patents', projects: 'Projects',
       metrics: 'Metrics', cv: 'Curriculum Vitae', teaching: 'Teaching', awards: 'Awards', service: 'Service', review: 'Peer Review',
       contact: 'Contact', visit: 'Visit', explore: 'Explore',
-      journalArticles: 'Publications', ledProjects: 'Projects Led', joinedProjects: 'Projects', mastersThesis: 'Thesis', softwareCopyrights: 'Software Copyrights',
+      journalArticles: 'Publications', conferencePapers: 'Conferences', ledProjects: 'Projects Led', joinedProjects: 'Projects', mastersThesis: 'Thesis', softwareCopyrights: 'Software Copyrights',
       teamLife: 'Team life', datasets: 'Datasets', code: 'Code & Models', tools: 'Tools', usage: 'Guidelines',
     },
     // About page (about.html): two intro paragraphs + facts card, the stats bar, and a row of entry cards at the bottom
@@ -342,7 +342,7 @@ const SITE = {
         journalArticles: 'First-author papers appear first. Ties are broken by the 2025 CAS broad-category tier (Tier 1 first), then by the 2025 Journal Impact Factor (highest first), then by publication date (newest first).',
         patents: 'Ordered by inventor position, then by the publication date of the Chinese patent document (newest first).',
       },
-      memberSections: { journalArticles: 'Journal articles', ledProjects: 'Projects led', joinedProjects: 'Project participation', mastersThesis: 'Master’s thesis', patents: 'Patents', softwareCopyrights: 'Software copyrights' },
+      memberSections: { journalArticles: 'Journal articles', conferencePapers: 'Conference papers', ledProjects: 'Projects led', joinedProjects: 'Project participation', mastersThesis: 'Master’s thesis', patents: 'Patents', softwareCopyrights: 'Software copyrights' },
     },
     pi: {
       name: 'Haikun Zheng',
@@ -670,6 +670,17 @@ const TEAM = {
       id: 'guo-yuqi', group: 'ugrad', name: { zh: '郭宇奇', en: 'Yuqi Guo' },
       photo: 'images/members/guo-yuqi.jpg',
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
+      journalArticles: [{
+        rank: 7, journal: 'atech', date: '2026-10-14',
+        title: 'Multimodal semantic segmentation measurement of shank length in live chickens based on SegFormer and geometric positioning strategy',
+        detail: 'Haikun Zheng, Zhengeng Lin, Chuang Ma, Peiyi Lin, Zhouxin Liang, Wentao Bi, Yuqi Guo, Tingting Jiang, Kai Yuan, Lizhe Ma, Hongyu Ding. Smart Agricultural Technology, 15 (2026), 102641.',
+        sources: [{ label: 'DOI: 10.1016/j.atech.2026.102641', url: 'https://doi.org/10.1016/j.atech.2026.102641' }, { label: { zh: '查看 PDF', en: 'View PDF' }, url: 'files/papers/segformer-shank-length-2026.pdf' }],
+      }],
+      conferencePapers: [{
+        title: 'Drone-Based Visual Anomaly Detection and Compensation Technology for Cable Deviation in Ropeway Systems',
+        detail: 'Peiyi Lin, Yuqi Guo, Shuoyu Wu, Shinan Zhang, Xuyang Li, Haikun Zheng. 2025 International Conference on Intelligent Manufacturing, Robotics and Automation (IMRA).',
+        sources: [{ label: 'DOI: 10.1109/IMRA67474.2025.11512401', url: 'https://doi.org/10.1109/IMRA67474.2025.11512401' }],
+      }],
     },
     {
       id: 'zhong-qingkai', group: 'ugrad', name: { zh: '钟庆凯', en: 'Qingkai Zhong' },
@@ -789,14 +800,14 @@ const PROJECTS = {
 // date 写 YYYY-MM-DD，只精确到月的写 YYYY-MM-XX（按 Crossref 的出版日期）。
 // 成果页上每篇论文的锚点是 publications.html#pub-<DOI 转成的标识>，见下方 pubAnchorId。
 const PUBLICATIONS = [
-  { year: 2026, authors: ['Zheng Haikun', 'Lin Zhengeng', 'Ma Chuang', 'Lin Peiyi', 'Liang Zhouxin', 'Bi Wentao', 'Guo Yuqi', 'Jiang Tingting', 'Yuan Kai', 'Ma Lizhe', 'Ding Hongyu'], title: 'Multimodal semantic segmentation measurement of shank length in live chickens based on SegFormer and geometric positioning strategy', venue: 'Smart Agricultural Technology', detail: '15: 102641', doi: '10.1016/j.atech.2026.102641', highlight: { img: 'images/photo-slot.svg', date: '2026-12-XX' } },
+  { year: 2026, authors: ['Zheng Haikun', 'Lin Zhengeng', 'Ma Chuang', 'Lin Peiyi', 'Liang Zhouxin', 'Bi Wentao', 'Guo Yuqi', 'Jiang Tingting', 'Yuan Kai', 'Ma Lizhe', 'Ding Hongyu'], title: 'Multimodal semantic segmentation measurement of shank length in live chickens based on SegFormer and geometric positioning strategy', venue: 'Smart Agricultural Technology', detail: '15: 102641', doi: '10.1016/j.atech.2026.102641', pdf: 'files/papers/segformer-shank-length-2026.pdf', highlight: { img: 'images/photo-slot.svg', date: '2026-12-XX' } },
   { year: 2026, corr: true, authors: ['Ma Chuang', 'Yang Jikang', 'Chen Ruitian', 'Cheng Biyi', 'Fang Cheng', 'Zhu Kai', 'Zheng Haikun'], title: 'Non-contact measurement of breast angle in live chickens based on improved ResNet and multi-source information fusion', venue: 'Computers and Electronics in Agriculture', detail: '255: 112333', doi: '10.1016/j.compag.2026.112333' },
   { year: 2026, authors: ['Fang Cheng', 'Yang Jikang', 'Zhang Tiemin', 'Zheng Haikun', 'Li Hongwei', 'Huang Junduan'], title: 'CSLTSM-Net: A lightweight two-stream mixed neural network for chicken sound recognition', venue: 'Computers and Electronics in Agriculture', detail: '240: 111191', doi: '10.1016/j.compag.2025.111191' },
   { year: 2026, authors: ['Yu Jianchao', 'Ding Hongyu', 'Bi Wentao', 'Lin Peiyi', 'Yu Xiaoze', 'Jiang Tingting', 'Ma Lizhe', 'Zheng Haikun'], title: 'Head–Body–Tail Segmentation of Poultry 3D Point Clouds Under Different Annotation Budgets: A Comparison of PCA-Based Rules and PointNet++-Based Methods', venue: 'Animals', detail: '16(16): 2501', doi: '10.3390/ani16162501' },
   { year: 2026, authors: ['Yang Jikang', 'Ma Chuang', 'Zheng Haikun', 'Wu Zhenlong', 'Chao Xiaohuan', 'Fang Cheng', 'Xiao Boyi'], title: 'Dead Chicken Identification Method Based on a Spatial-Temporal Graph Convolution Network', venue: 'Animals', detail: '16(3): 368', doi: '10.3390/ani16030368' },
   { year: 2026, authors: ['Yang Jikang', 'Ma Chuang', 'Zheng Haikun', 'Wu Zhenlong', 'Zhang Tiemin', 'Fang Cheng'], title: 'Multimodal abnormal and dead laying hen detection using transformer-based model', venue: 'Information Processing in Agriculture', detail: '', doi: '10.1016/j.inpa.2026.01.006' },
   { year: 2025, authors: ['Zheng Haikun', 'Ma Chuang', 'Liu Dong', 'Huang Junduan', 'Chen Ruitian', 'Fang Cheng', 'Yang Jikang', 'Berckmans Daniel', 'Norton Tomas', 'Zhang Tiemin'], title: 'Weight prediction method for individual live chickens based on single-view point cloud information', venue: 'Computers and Electronics in Agriculture', detail: '234: 110232', doi: '10.1016/j.compag.2025.110232', highlight: { img: 'images/photo-slot.svg', date: '2025-07-XX' } },
-  { year: 2025, conf: true, authors: ['Lin Peiyi', 'Guo Yuqi', 'Wu Shuoyu', 'Zhang Shinan', 'Li Xuyang', 'Zheng Haikun'], title: 'Drone-Based Visual Anomaly Detection and Compensation Technology for Cable Deviation', venue: '2025 International Conference on Intelligent Manufacturing, Robotics and Automation (IMRA)', detail: '', doi: '10.1109/IMRA67474.2025.11512401' },
+  { year: 2025, conf: true, authors: ['Lin Peiyi', 'Guo Yuqi', 'Wu Shuoyu', 'Zhang Shinan', 'Li Xuyang', 'Zheng Haikun'], title: 'Drone-Based Visual Anomaly Detection and Compensation Technology for Cable Deviation in Ropeway Systems', venue: '2025 International Conference on Intelligent Manufacturing, Robotics and Automation (IMRA)', detail: '', doi: '10.1109/IMRA67474.2025.11512401' },
   { year: 2024, corr: true, authors: ['Yang Jikang', 'Zhang Tiemin', 'Fang Cheng', 'Zheng Haikun', 'Ma Chuang', 'Wu Zhenlong'], title: 'A detection method for dead caged hens based on improved YOLOv7', venue: 'Computers and Electronics in Agriculture', detail: '226: 109388', doi: '10.1016/j.compag.2024.109388' },
   { year: 2024, authors: ['Zheng Haikun', 'Fang Cheng', 'Zhang Tiemin', 'Huang Junduan'], title: 'MCP: Multi-Chicken Pose Estimation Based on Transfer Learning', venue: 'Animals', detail: '14(12): 1774', doi: '10.3390/ani14121774' },
   { year: 2024, authors: ['Fang Cheng', 'Zhuang Xiaolin', 'Zheng Haikun', 'Yang Jikang', 'Zhang Tiemin'], title: 'The Posture Detection Method of Caged Chickens Based on Computer Vision', venue: 'Animals', detail: '14(21): 3059', doi: '10.3390/ani14213059' },
