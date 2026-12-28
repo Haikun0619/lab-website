@@ -670,6 +670,7 @@ const TEAM = {
     },
     {
       id: 'wu-shuoyu', group: 'ugrad', name: { zh: '吴烁宇', en: 'Shuoyu Wu' },
+      photo: 'images/members/wu-shuoyu.jpg',
       softwareCopyrights: [ROPEWAY_SOFTWARE],
       title: { zh: '2024 级 · 机器人工程', en: '2024 Cohort · Robotics Engineering' },
     },
